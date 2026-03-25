@@ -1,0 +1,16 @@
+# AI Governance & Feedback Loop Extension
+
+## Tasks
+
+- [/] Plan extension architecture and create implementation plan
+- [ ] Scaffold VS Code extension project (package.json, tsconfig, etc.)
+- [ ] Implement FileManager module (claude.md, Output.md, patterns.md)
+- [ ] Implement RepoAnalyzer module (project scanning & context enrichment)
+- [ ] Implement InteractionLogger module (AI interaction capture)
+- [ ] Implement PatternEngine module (pattern extraction from code/diffs)
+- [ ] Implement FeedbackUpdater module (safe claude.md updates)
+- [ ] Implement PromptInterceptor module (prompt augmentation)
+- [ ] Create Settings/Configuration UI
+- [ ] Create templates (claude.md, Output.md, patterns.md)
+- [ ] Write README with setup instructions
+- [ ] Build and verify the extension

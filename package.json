@@ -1,0 +1,113 @@
+{
+  "name": "ai-governance",
+  "displayName": "AI Governance & Feedback Loop",
+  "description": "A self-improving AI governance system that manages claude.md, logs interactions, extracts patterns, and continuously improves AI output quality.",
+  "version": "1.0.0",
+  "publisher": "ai-governance",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "ai",
+    "governance",
+    "claude",
+    "feedback-loop",
+    "patterns"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ai-governance/ai-governance-ext"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiGovernance.init",
+        "title": "AI Governance: Initialize claude.md"
+      },
+      {
+        "command": "aiGovernance.scanRepo",
+        "title": "AI Governance: Scan Repository"
+      },
+      {
+        "command": "aiGovernance.syncPatterns",
+        "title": "AI Governance: Sync Patterns to claude.md"
+      },
+      {
+        "command": "aiGovernance.toggleInterceptor",
+        "title": "AI Governance: Toggle Prompt Interceptor"
+      },
+      {
+        "command": "aiGovernance.viewDashboard",
+        "title": "AI Governance: View Dashboard"
+      }
+    ],
+    "configuration": {
+      "title": "AI Governance",
+      "properties": {
+        "aiGovernance.autoInit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically generate claude.md on workspace load if it doesn't exist."
+        },
+        "aiGovernance.enableLogging": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI interaction logging to Output/Output.md."
+        },
+        "aiGovernance.enablePatternExtraction": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic pattern extraction from AI interactions."
+        },
+        "aiGovernance.autoUpdateClaudeMd": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically update claude.md with learned patterns and preferences."
+        },
+        "aiGovernance.syncThreshold": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Number of AI interactions before auto-syncing patterns to claude.md."
+        },
+        "aiGovernance.outputFolder": {
+          "type": "string",
+          "default": "Output",
+          "description": "Custom path for the AI interaction output folder (relative to workspace root)."
+        },
+        "aiGovernance.feedbackFolder": {
+          "type": "string",
+          "default": "ai-feedback",
+          "description": "Custom path for the AI feedback/patterns folder (relative to workspace root)."
+        },
+        "aiGovernance.enablePromptInterceptor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic prompt augmentation with claude.md governance instruction."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "prepackage": "npm run compile",
+    "package": "vsce package --skip-license",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}
